@@ -2,12 +2,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 
 :root {
-  --orange: #f07e26;
-  --purple: #b726f0;
-  --cyan: #26d8f0;
-  --lime: #b5f026;
+  --orange-0: #f7be92;
+  --orange-1: #f07e26;
+  --orange-2: #823e09;
 
-  --title-color: rgb(255, 188, 133);
+  --purple-0: #db92f7;
+  --purple-1: #b726f0;
+  --purple-2: #600982;
+
+  --cyan-0: #92ebf7;
+  --cyan-1: #26d8f0;
+  --cyan-2: #097482;
+
+  --lime-0: #daf792;
+  --lime-1: #b5f026;
+  --lime-2: #5f8209;
 }
 
 body {
@@ -48,8 +57,8 @@ div.container {
     align-items: center;
     justify-content: center;
     grid-area: hd;
-    background-color: var(--orange);
-    color: var(--title-color);
+    background-color: var(--orange-1);
+    color: var(--orange-0);
     a {
       color: inherit;
       text-decoration: none;
@@ -59,7 +68,7 @@ div.container {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--lime);
+    background-color: var(--lime-1);
     a {
       padding: 10px;
       color: black;
@@ -71,7 +80,7 @@ div.container {
     align-items: center;
     justify-content: center;
     grid-area: ft;
-    background-color: var(--lime);
+    background-color: var(--lime-1);
     a {
       color: black;
       padding: 10px
@@ -79,11 +88,12 @@ div.container {
   }
 
   div.startsida, div.aktiviteter, div.platser {
-    grid-area: ct; display: grid;
+    grid-area: ct;
   }
 
   div.startsida {
-    grid-template-rows: 90vh 90vh 90vh;
+    display: grid;
+    grid-template-rows: 90vh 90vh 1fr;
     grid-template-areas: "int" "car" "inf";
     div.intro {
       grid-area: int;
@@ -97,7 +107,7 @@ div.container {
         align-items: center;
         text-align: center;
         position: absolute;
-        z-index: 2;
+        /* z-index: 2; */
         width: 50vw;
         height: 20vh;
         /* overflow: hidden; */
@@ -114,65 +124,164 @@ div.container {
           margin: 0;
         }
         a {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: black;
-          text-decoration: none;
-          width: 50%;
           min-height: 50%;
-          font-size: 40px;
-          background-color: var(--lime);
-          transform: skewX(-15deg);
         }
       }
       img {
-        min-width: 100vw;
-        position: relative;
-        z-index: 1;
+        min-height: 100%;
+        max-width: 100%;
+        object-fit: cover;
+        /* position: relative;
+        z-index: 1; */
       }
       overflow: hidden;
+      filter: drop-shadow(0px 10px 10px black);
     }
     div.cards {
       grid-area: car;
       display: flex;
-      justify-content: left;
-      align-items: stretch;
-      background-color: var(--purple);
-      display: flex;
-      justify-content: center;
-      /* flex-wrap: wrap; */
-      padding: 10vh 0;
-      div.card {
-        max-width: 25vw;
-        min-width: 25vw;  
-        margin: 0 auto;
-        background: #b5f026;
-        border-radius: 20px;
-        filter: drop-shadow(0px 0px 3px black);
-        img {
-          max-width: inherit;
-          height: 40vh;
-          object-fit: cover;
-          border-radius: 20px 20px 0 0;
+      flex-direction: column;
+      background: repeating-linear-gradient(
+        -60deg,
+        var(--purple-1),
+        var(--purple-1) 10vw,
+        var(--purple-2) 10vw,
+        var(--purple-2) 20vw
+      );
+      h1 {
+        /* height: 0; */
+        margin-bottom: 0;
+        margin-top: 5vh;
+        width: 30%;
+        display: flex;
+        align-self: center;
+        justify-content: center;
+        transform: skewX(-15deg);
+        background-color: var(--lime-1);
+        font-size: 40px;
+        filter: drop-shadow(5px 5px 10px black);
+        a {
+          color: black;
+          text-decoration: none;
         }
-        div.text {
-          padding: 0 10px;
+      }
+      div.card-container {
+        display: flex;
+        justify-content: left;
+        align-items: stretch;
+        display: flex;
+        justify-content: center;
+        /* flex-wrap: wrap; */
+        padding: 5vh 0;
+        /* height: 80vh; */
+        div.card {
+          max-width: 25vw;
+          min-width: 25vw;
+          height: fit-content;
+          margin: 0 auto;
+          background: #b5f026;
+          border-radius: 20px;
+          filter: drop-shadow(0px 10px 10px black);
+          img {
+            max-width: inherit;
+            height: 40vh;
+            object-fit: cover;
+            border-radius: 20px 20px 0 0;
+          }
+          div.text {
+            margin: 0;
+            padding: 0px 15px;
+            h2 {
+              margin: 1.5vh 0;
+            }
+            p {
+              margin: 1vh 0 3vh 0;
+            }
+          }
         }
       }
     }
     div.info {
-      margin: 20px
+      grid-area: inf;
+      background-color: var(--orange-1);
+      filter: drop-shadow(0px -5px 10px black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 5vh;
+      div.text {
+        margin: 20px;
+        h1 {
+          text-align: center;
+          font-size: 50px;
+          margin: 0;
+        }
+        p {
+          font-size: 25px;
+        }
+      }
+      a {
+        filter: drop-shadow(5px 5px 10px black);
+      }
     }
-
-    background-color: var(--orange);
+    
+    a.boka {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      text-decoration: none;
+      width: 50%;
+      font-size: 40px;
+      background-color: var(--lime-1);
+      transform: skewX(-15deg);
+    }
   }
-
+  
   div.aktiviteter {
-    background-color: var(--purple);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--purple-1);
+    h1 {
+      text-align: center;
+      font-size: 50px;
+      transform: skewX(-15deg);
+      margin: 2vh;
+    }
+    div.activity:nth-child(even) {
+      background-color: var(--purple-0);
+      flex-direction: row-reverse;
+    }
+    div.activity {
+      display: flex;
+      background-color: var(--purple-1);
+      height: 70vh;
+      overflow: hidden;
+      .text {
+        margin: 0 15vh;
+        width: 30%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        h2 {
+          font-size: 40px;
+          margin: 5vh 0;
+        }
+        p {
+          margin-top: 0;
+        }
+      }
+      img {
+        width: 70%;
+        inset: 0;
+        position: sticky;
+        object-fit: cover;
+        filter: drop-shadow(5px 0px 25px) drop-shadow(-5px 0 25px);
+      }
+    }
   }
-
+  
   div.platser {
-    background-color: var(--cyan);
+    background-color: var(--cyan-1);
   }
 }
